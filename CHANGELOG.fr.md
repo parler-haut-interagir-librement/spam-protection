@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=30fe847d6e1bca44bd1f2a73191496efcd502f642149e3e2ad70ab9678c8d47a -->
+<!-- phil-dev source-sha256=6411a4ef0d5a9d20859962fd19d8f214f1e921268567dea2edfb6822672082bc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -9,7 +9,16 @@ Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachang
 
 ## Non publié
 
-La prochaine version est la 0.1.2-alpha.
+La prochaine version est la 0.2.0-alpha.
+
+### Ajouté
+
+- `TokenCodec` prend une liste ordonnée de secrets, `new TokenCodec($secret, ...$previous)` : le premier signe,
+  chacun relit, pour qu'un changement de secret garde les formulaires déjà rendus. Huit secrets au plus
+  (`TokenCodec::MAX_SECRETS`), chacun d'au moins 16 octets (`TokenCodec::MIN_SECRET_LENGTH`) et donné une seule fois ;
+  `decode()` les essaie tous, en un temps qui ne dit pas lequel a signé le jeton.
+
+## 0.1.2-alpha - 2026-12-01
 
 ### Sécurité
 
